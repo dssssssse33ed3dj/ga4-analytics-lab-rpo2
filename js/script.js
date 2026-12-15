@@ -9,8 +9,9 @@ if (form) {
       'Готово! Учебная форма проверена. Данные никуда не отправлены.';
     form.reset();
   });
-  
-  const programCta = document.querySelector('#program-cta');
+}
+
+const programCta = document.querySelector('#program-cta');
 if (programCta) {
   programCta.addEventListener('click', () => {
     document.querySelector('#program-preview').hidden = false;
@@ -22,6 +23,3 @@ if (programCta) {
     }
   });
 }
-
-}
-
