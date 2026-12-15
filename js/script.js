@@ -7,10 +7,16 @@ if (form) {
     event.preventDefault();
     document.querySelector('#form-status').textContent =
       'Готово! Учебная форма проверена. Данные никуда не отправлены.';
+    if (typeof gtag === 'function') {
+      gtag('event', 'generate_lead', {
+        lead_source: 'contact_form'
+      });
+    }
     form.reset();
   });
-  
-  const programCta = document.querySelector('#program-cta');
+}
+
+const programCta = document.querySelector('#program-cta');
 if (programCta) {
   programCta.addEventListener('click', () => {
     document.querySelector('#program-preview').hidden = false;
@@ -22,6 +28,3 @@ if (programCta) {
     }
   });
 }
-
-}
-
